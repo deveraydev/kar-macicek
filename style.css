@@ -1,0 +1,455 @@
+:root {
+  --bg-deep: #09050e;
+  --bg-mid: #160a1f;
+  --bg-rose: #260d1f;
+  --gold: #f5d08a;
+  --gold-soft: rgba(245, 208, 138, 0.55);
+  --text-main: #fff8f2;
+  --text-muted: rgba(255, 240, 230, 0.72);
+  --rose-glow: rgba(255, 110, 150, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 30%, var(--bg-rose) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+  color: var(--text-main);
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Arka Plan Canvas */
+#atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ortam Işığı */
+.ambient-glow {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  width: min(85vw, 680px);
+  height: min(85vw, 680px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(224, 72, 118, 0.16) 0%, rgba(245, 208, 138, 0.06) 45%, transparent 72%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulseAura 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseAura {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* Ana Sahne */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vh, 36px) 20px clamp(28px, 4vh, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Buket Konteyneri */
+.bouquet-wrapper {
+  width: min(88vw, 430px);
+  aspect-ratio: 600 / 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(8vh) scale(1.06);
+}
+
+.stage.revealed .bouquet-wrapper {
+  transform: translateY(0) scale(1);
+}
+
+#bouquet-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Buket genel nefes alma animasyonu (açıldıktan sonra aktif olur) */
+.bouquet-master {
+  transform-origin: 300px 520px;
+}
+
+.bouquet-master.is-swaying {
+  animation: gentleSway 7s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(1.1deg) translateY(-4px);
+  }
+  75% {
+    transform: rotate(-1.1deg) translateY(-2px);
+  }
+}
+
+/* SVG Element Animasyonları */
+.aura-circle {
+  opacity: 0;
+  animation: fadeInSimple 1.6s ease forwards;
+}
+
+.wrap-piece {
+  opacity: 0;
+  transform-origin: 300px 490px;
+  transform: scale(0.45) translateY(35px);
+  animation: wrapOpen 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wrap-front-piece {
+  opacity: 0;
+  transform-origin: 300px 480px;
+  transform: scale(0.75) translateY(18px);
+  animation: wrapOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wrapOpen {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.stem-path {
+  fill: none;
+  stroke-linecap: round;
+  animation: drawStroke 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.leaf-shape {
+  opacity: 0;
+  transform-origin: 0px 0px;
+  transform: scale(0);
+  animation: sproutLeaf 0.85s cubic-bezier(0.34, 1.48, 0.64, 1) forwards;
+}
+
+@keyframes sproutLeaf {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cipso-dot {
+  opacity: 0;
+  transform-origin: 0px 0px;
+  transform: scale(0);
+  animation: popSpark 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popSpark {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.petal-shape {
+  opacity: 0;
+  transform-origin: 0px 0px;
+  transform: scale(0) rotate(-18deg);
+  animation: bloomPetal 0.95s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+@keyframes bloomPetal {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-20deg);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.flower-core {
+  opacity: 0;
+  transform-origin: 0px 0px;
+  transform: scale(0);
+  animation: popSpark 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ribbon-part {
+  opacity: 0;
+  transform-origin: 300px 468px;
+  transform: scale(0.4);
+  animation: ribbonPop 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+@keyframes ribbonPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sparkle-star {
+  opacity: 0;
+  transform-origin: 0px 0px;
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+
+@keyframes fadeInSimple {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mesaj Alanı */
+.message-panel {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  padding: 6px 12px 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage.revealed .message-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s;
+}
+
+.stage.revealed .eyebrow {
+  opacity: 0.92;
+  transform: translateY(0);
+}
+
+.main-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.75rem, 4.6vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  text-shadow: 0 4px 28px rgba(255, 110, 150, 0.25);
+  margin: 0 auto 20px;
+}
+
+.quote-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage.revealed .quote-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Altın Ayırıcı */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 18px;
+  max-width: 240px;
+}
+
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s;
+}
+
+.divider-gem {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg) scale(0);
+  box-shadow: 0 0 12px var(--gold);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s;
+}
+
+.stage.revealed .divider-line {
+  transform: scaleX(1);
+}
+
+.stage.revealed .divider-gem {
+  transform: rotate(45deg) scale(1);
+}
+
+/* İmza */
+.signature {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease 1.45s, transform 0.9s ease 1.45s;
+}
+
+.signature span {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+
+.stage.revealed .signature {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Alt Etkileşim Alanı */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease 1.8s, transform 0.9s ease 1.8s;
+}
+
+.stage.revealed .actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 208, 138, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(245, 208, 138, 0.12);
+  border-color: rgba(245, 208, 138, 0.7);
+  box-shadow: 0 0 22px rgba(245, 208, 138, 0.2);
+  transform: translateY(-1px);
+}
+
+.replay-btn:active {
+  transform: scale(0.97);
+}
+
+.touch-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 230, 0.42);
+}
+
+/* Mobil ve Kısa Ekran Optimizasyonu */
+@media (max-width: 600px) {
+  .bouquet-wrapper {
+    width: min(86vw, 340px);
+    transform: translateY(6vh) scale(1.04);
+  }
+
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+  }
+
+  .main-quote {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-height: 740px) and (min-width: 601px) {
+  .bouquet-wrapper {
+    width: 330px;
+  }
+}
